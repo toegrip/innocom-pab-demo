@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Email Domain Extractor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    label, input, button {
+      font-size: 1rem;
+      margin: 5px 0;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Login Form</h2>
+  <form id="loginForm">
+    <label for="emailInput">Email address:</label><br />
+    <input type="email" id="emailInput" name="email" required />
+    <br />
+    <button type="submit">Submit</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const resultDiv = document.getElementById('result');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent form from submitting and refreshing the page
+
+      const email = document.getElementById('emailInput').value.trim();
+      if (!email) {
+        resultDiv.textContent = 'Please enter an email address.';
+        return;
+      }
+
+      // Extract the domain part
+      const atIndex = email.indexOf('@');
+      if (atIndex === -1 || atIndex === email.length - 1) {
+        resultDiv.textContent = 'Invalid email address format.';
+        return;
+      }
+
+      const domain = email.substring(atIndex + 1);
+      resultDiv.textContent = 'Email domain: ' + domain;
+    });
+  </script>
+</body>
+</html>
